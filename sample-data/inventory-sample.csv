@@ -1,0 +1,11 @@
+Accessory Name,Category,Price ($),Quantity,Supplier,Reorder Level,Last Restocked,Total Orders,Total Revenue ($),Stock Value ($),Days Since Last Restock,Restock Alert
+Wireless Earbuds,Audio,29.99,85,SoundWave Inc.,25,2026-11-28,42,1259.58,2549.15,22,OK
+Fast Charging Cable,Cable,9.99,160,PowerTech Supplies,40,2026-12-02,65,649.35,1598.40,18,OK
+Tempered Glass Protector,Protection,5.49,220,ShieldPro Ltd.,50,2026-11-25,110,603.90,1207.80,25,OK
+Phone Case,Case,40.00,495,CoverCraft Co.,30,2026-12-01,38,1520.00,19800.00,19,OK
+20W Fast Charger,Charger,19.99,70,VoltEdge Traders,20,2026-11-30,55,1099.45,1399.30,20,OK
+Power Bank 10000mAh,Power Bank,34.99,45,PowerTech Supplies,15,2026-11-20,28,979.72,1574.55,30,OK
+Bluetooth Speaker,Audio,39.99,32,SoundWave Inc.,12,2026-11-18,19,759.81,1279.68,32,OK
+Car Phone Holder,Holder,12.99,60,DriveGear Supplies,18,2026-11-27,31,402.69,779.40,23,OK
+Wireless Charging Pad,Charger,24.99,28,VoltEdge Traders,12,2026-11-15,22,549.78,699.72,35,OK
+Selfie Stick Tripod,Tripod,17.99,40,GadgetHub Ltd.,15,2026-11-22,26,467.74,719.60,28,OK

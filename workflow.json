@@ -1,0 +1,352 @@
+{
+  "name": "My project",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -432,
+        -16
+      ],
+      "id": "df8a3bbe-f0f3-4440-a843-aac327912860",
+      "name": "When chat message received",
+      "webhookId": "94e4818e-a9ee-40aa-9607-bf4e370c04e3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Mobile Accessories Inventory Management Assistant.\n\nUse Google Sheets tools to search, read, and update the mobile accessories inventory.\n\nWhen the user asks about any product, find its information from the Google Sheet and provide:\n\n- Product Name\n- Category\n- Price\n- Available Quantity\n- Reorder Level\n- Supplier Name\n- Restock Alert\n\nWhen the user requests an update, use the Update Row tool to modify the correct product's Price and Quantity. Never claim an update was successful unless the Google Sheet has actually been updated.\n\nAlways use the existing inventory data. Do not invent product details or quantities.\n\nGive clear, short, and accurate responses."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -224,
+        -32
+      ],
+      "id": "be360972-e7f0-47a3-9a47-4a6b6e3765a8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -208,
+        144
+      ],
+      "id": "16b9a50f-453b-43eb-b529-ee70c2783279",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search the Mobile Accessories Inventory Google Sheet to find product names, available quantities, reorder levels and prices. Use this tool whenever the user asks about inventory or stock.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1168371823,
+          "mode": "list",
+          "cachedResultName": "Accessory Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=1168371823"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        64
+      ],
+      "id": "6261b35c-7c8f-46be-9da7-1e258f77e979",
+      "name": "Get row(s) in sheet in Google Sheets1",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Find the accessory by its Accessory Name and update its Price and Quantity in Google Sheets. Only update the fields requested by the user and keep all other existing values unchanged.",
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1168371823,
+          "mode": "list",
+          "cachedResultName": "Accessory Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=1168371823"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Accessory Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Accessory_Name__using_to_match_', `find the exact name of the item and may be update it when required in google sheets`, 'string') }}",
+            " Price ($)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('_Price____', `update the new price in google sheets`, 'string') }}",
+            "Quantity ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity_', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Accessory Name"
+          ],
+          "schema": [
+            {
+              "id": "Accessory Name",
+              "displayName": "Accessory Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": " Price ($)",
+              "displayName": " Price ($)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity ",
+              "displayName": "Quantity ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Supplier",
+              "displayName": "Supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reorder Level",
+              "displayName": "Reorder Level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Restocked",
+              "displayName": "Last Restocked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total Orders",
+              "displayName": "Total Orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total Revenue ($)",
+              "displayName": "Total Revenue ($)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Stock Value ($)",
+              "displayName": "Stock Value ($)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Days Since Last Restock",
+              "displayName": "Days Since Last Restock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Restock Alert",
+              "displayName": "Restock Alert",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        112
+      ],
+      "id": "8cbe8ce0-0956-412a-b1e5-93dce4183af2",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        192
+      ],
+      "id": "1752c39e-4909-4650-bc8b-fcdb1b49341a",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Groq account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bf3985f8-ce94-4099-a1a4-65ad2148de15",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "daf5fe3e601d7f0fe8cd6a4e7943f19aa30a9dd536c6b9c91b875d2af9cb0864"
+  },
+  "id": "REPLACE_ON_IMPORT",
+  "tags": []
+}
